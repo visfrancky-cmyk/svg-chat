@@ -1,0 +1,14 @@
+{
+  "shop": { "name": "BEAUTER", "whatsapp": "33600000000", "currency": "€", "contact": "Tél : 06 00 00 00 00" },
+  "products": [
+    { "id": 1, "name": "Sérum éclat vitamine C", "category": "Soins visage", "price": 24.9, "emoji": "🧴", "desc": "Illumine et unifie le teint." },
+    { "id": 2, "name": "Crème hydratante 24h", "category": "Soins visage", "price": 19.5, "emoji": "🫧", "desc": "Hydratation intense, peaux sèches." },
+    { "id": 3, "name": "Rouge à lèvres velours", "category": "Maquillage", "price": 14.0, "emoji": "💄", "desc": "Tenue longue durée, fini mat." },
+    { "id": 4, "name": "Palette yeux 12 teintes", "category": "Maquillage", "price": 29.0, "emoji": "🎨", "desc": "Nuances nude et irisées." },
+    { "id": 5, "name": "Mascara volume", "category": "Maquillage", "price": 12.5, "emoji": "👁", "desc": "Cils épais, sans paquets." },
+    { "id": 6, "name": "Eau de parfum Rose Ambrée", "category": "Parfums", "price": 49.0, "emoji": "🌹", "desc": "50 ml – floral et boisé." },
+    { "id": 7, "name": "Shampoing nourrissant", "category": "Cheveux", "price": 11.9, "emoji": "🧖", "desc": "À l'huile d'argan." },
+    { "id": 8, "name": "Masque capillaire réparateur", "category": "Cheveux", "price": 16.5, "emoji": "💆", "desc": "Cheveux abîmés, 200 ml." },
+    { "id": 9, "name": "Vernis gel rouge cerise", "category": "Ongles", "price": 7.9, "emoji": "💅", "desc": "Brillance et tenue 10 jours." }
+  ]
+}
