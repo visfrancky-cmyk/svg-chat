@@ -1,15 +1,38 @@
-let SHOP, PRODUCTS = [], cat = 'Tout', query = '';
-let cart = JSON.parse(localStorage.getItem('beauter_cart') || '{}');
+const C = window.CONFIG;
+const live = !!(C.shopifyDomain && C.storefrontToken);
+let PRODUCTS = [], cat = 'Tout', query = '';
+let cart = JSON.parse(localStorage.getItem('laco_cart') || '{}'); // { variantId: qty }
 const $ = id => document.getElementById(id);
-const money = n => n.toFixed(2).replace('.', ',') + ' ' + (SHOP?.currency || '€');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => n.toFixed(2).replace('.', ',') + ' €';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-fetch('products.json').then(r => r.json()).then(d => {
-  SHOP = d.shop; PRODUCTS = d.products;
-  $('contact').textContent = SHOP.contact;
-  $('year').textContent = new Date().getFullYear();
-  renderFilters(); renderGrid(); renderCart();
-}).catch(() => { $('grid').innerHTML = '<p class="empty">Impossible de charger le catalogue (ouvrez le site via un serveur web).</p>'; });
+async function sf(query, variables = {}) {
+  const r = await fetch(`https://${C.shopifyDomain}/api/${C.apiVersion}/graphql.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': C.storefrontToken },
+    body: JSON.stringify({ query, variables })
+  });
+  const j = await r.json();
+  if (j.errors) throw new Error(JSON.stringify(j.errors));
+  return j.data;
+}
+
+async function load() {
+  if (!live) return (await fetch('products.json').then(r => r.json())).products;
+  const out = []; let after = null, more = true;
+  while (more) {
+    const d = await sf(`query($after:String){products(first:100,after:$after){pageInfo{hasNextPage endCursor}
+      nodes{id title description productType availableForSale featuredImage{url}
+      variants(first:1){nodes{id availableForSale price{amount}}}}}}`, { after });
+    for (const p of d.products.nodes) {
+      const v = p.variants.nodes[0]; if (!v) continue;
+      out.push({ id: v.id, name: p.title, category: p.productType || 'Autres', price: parseFloat(v.price.amount),
+        image: p.featuredImage?.url || '', desc: (p.description || '').slice(0, 90), available: v.availableForSale });
+    }
+    more = d.products.pageInfo.hasNextPage; after = d.products.pageInfo.endCursor;
+  }
+  return out;
+}
 
 function renderFilters() {
   const cats = ['Tout', ...new Set(PRODUCTS.map(p => p.category))];
@@ -21,21 +44,21 @@ function renderGrid() {
   $('empty').hidden = list.length > 0;
   $('grid').innerHTML = list.map(p => `
     <article class="card">
-      <div class="pic">${p.emoji}</div>
+      <div class="pic">${p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">` : '🛍'}</div>
       <span class="cat">${esc(p.category)}</span>
       <h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
       <span class="price">${money(p.price)}</span>
-      <button class="btn" data-add="${p.id}">Ajouter au panier</button>
+      ${p.available === false ? '<button class="btn" disabled>Épuisé</button>' : `<button class="btn" data-add="${esc(p.id)}">Ajouter au panier</button>`}
     </article>`).join('');
 }
-function save() { localStorage.setItem('beauter_cart', JSON.stringify(cart)); renderCart(); }
+function save() { localStorage.setItem('laco_cart', JSON.stringify(cart)); renderCart(); }
 function renderCart() {
   let total = 0, count = 0;
   const rows = Object.entries(cart).map(([id, q]) => {
-    const p = PRODUCTS.find(x => x.id == id); if (!p) return '';
+    const p = PRODUCTS.find(x => x.id === id); if (!p) return '';
     total += p.price * q; count += q;
-    return `<div class="line"><span class="n">${p.emoji} ${esc(p.name)}<br><small>${money(p.price)}</small></span>
-      <span class="qty"><button data-dec="${id}">−</button> ${q} <button data-add="${id}">+</button></span></div>`;
+    return `<div class="line"><span class="n">${esc(p.name)}<br><small>${money(p.price)}</small></span>
+      <span class="qty"><button data-dec="${esc(id)}">−</button> ${q} <button data-add="${esc(id)}">+</button></span></div>`;
   }).join('');
   $('cartItems').innerHTML = rows || '<p class="empty">Votre panier est vide.</p>';
   $('cartTotal').textContent = money(total);
@@ -56,12 +79,26 @@ $('search').addEventListener('input', e => { query = e.target.value; renderGrid(
 $('cartBtn').onclick = () => toggleCart(true);
 $('closeCart').onclick = $('overlay').onclick = () => toggleCart(false);
 $('clear').onclick = () => { cart = {}; save(); };
-$('order').onclick = () => {
+
+$('order').onclick = async () => {
   const items = Object.entries(cart);
   if (!items.length) return alert('Votre panier est vide.');
-  let total = 0;
-  const lines = items.map(([id, q]) => { const p = PRODUCTS.find(x => x.id == id); total += p.price * q; return `• ${q} × ${p.name} – ${money(p.price * q)}`; });
-  const name = $('custName').value.trim();
-  const msg = `Bonjour ${SHOP.name}, je souhaite commander :\n${lines.join('\n')}\nTotal : ${money(total)}${name ? '\nNom : ' + name : ''}`;
-  window.open(`https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+  if (!live) return alert('Mode démo : renseignez shopifyDomain et storefrontToken dans config.js pour activer le paiement Shopify.');
+  $('order').disabled = true; $('order').textContent = 'Redirection…';
+  try {
+    const d = await sf(`mutation($lines:[CartLineInput!]!){cartCreate(input:{lines:$lines}){cart{checkoutUrl}userErrors{message}}}`,
+      { lines: items.map(([merchandiseId, quantity]) => ({ merchandiseId, quantity })) });
+    const r = d.cartCreate;
+    if (r.userErrors.length) throw new Error(r.userErrors[0].message);
+    window.location.href = r.cart.checkoutUrl;
+  } catch (err) {
+    alert('Erreur lors de la commande : ' + err.message);
+    $('order').disabled = false; $('order').textContent = 'Payer';
+  }
 };
+
+document.title = C.shopName + ' – Boutique';
+$('contact').textContent = C.contact;
+$('year').textContent = new Date().getFullYear();
+load().then(p => { PRODUCTS = p; renderFilters(); renderGrid(); renderCart(); })
+  .catch(() => { $('grid').innerHTML = '<p class="empty">Impossible de charger le catalogue. Vérifiez config.js ou ouvrez le site via un serveur web.</p>'; });
