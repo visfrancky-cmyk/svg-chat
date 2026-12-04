@@ -1,4 +1,4 @@
-# LACO – application boutique
+# LASHÉO – application boutique
 
 Site/app web responsive : catalogue, filtres, recherche, panier, commande envoyée à la boutique par WhatsApp.
 Indépendant de Shopify.
