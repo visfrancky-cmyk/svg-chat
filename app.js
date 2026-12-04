@@ -1,6 +1,6 @@
 const C = window.CONFIG;
 let PRODUCTS = [], cat = 'Tout', query = '';
-let cart = JSON.parse(localStorage.getItem('laco_cart') || '{}'); // { variantId: qty }
+let cart = (() => { try { return JSON.parse(localStorage.getItem('laco_cart') || '{}'); } catch (e) { return {}; } })(); // { variantId: qty }
 const $ = id => document.getElementById(id);
 const money = n => n.toFixed(2).replace('.', ',') + ' €';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +24,7 @@ function renderGrid() {
       ${p.available === false ? '<button class="btn" disabled>Épuisé</button>' : `<button class="btn" data-add="${esc(p.id)}">Ajouter au panier</button>`}
     </article>`).join('');
 }
-function save() { localStorage.setItem('laco_cart', JSON.stringify(cart)); renderCart(); }
+function save() { try { localStorage.setItem('laco_cart', JSON.stringify(cart)); } catch (e) {} renderCart(); }
 function renderCart() {
   let total = 0, count = 0;
   const rows = Object.entries(cart).map(([id, q]) => {
@@ -36,6 +36,7 @@ function renderCart() {
   $('cartItems').innerHTML = rows || '<p class="empty">Votre panier est vide.</p>';
   $('cartTotal').textContent = money(total);
   $('cartCount').textContent = count;
+  updateOrder();
 }
 function toggleCart(open) {
   $('cart').classList.toggle('open', open);
@@ -53,15 +54,18 @@ $('cartBtn').onclick = () => toggleCart(true);
 $('closeCart').onclick = $('overlay').onclick = () => toggleCart(false);
 $('clear').onclick = () => { cart = {}; save(); };
 
-$('order').onclick = () => {
-  const items = Object.entries(cart);
-  if (!items.length) return alert('Votre panier est vide.');
+function updateOrder() {
+  const items = Object.entries(cart).filter(([id]) => PRODUCTS.find(x => x.id === id));
   let total = 0;
   const lines = items.map(([id, q]) => { const p = PRODUCTS.find(x => x.id === id); total += p.price * q; return `• ${q} × ${p.name} – ${money(p.price * q)}`; });
   const name = $('custName').value.trim();
   const msg = `Bonjour ${C.shopName}, je souhaite commander :\n${lines.join('\n')}\nTotal : ${money(total)}${name ? '\nNom : ' + name : ''}`;
-  window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
-};
+  const o = $('order');
+  o.href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(msg)}`;
+  o.style.opacity = items.length ? 1 : .4;
+  o.style.pointerEvents = items.length ? 'auto' : 'none';
+}
+$('custName').addEventListener('input', updateOrder);
 
 document.title = C.shopName + ' – Boutique';
 $('contact').textContent = C.contact;
