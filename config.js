@@ -1,8 +1,6 @@
-// Configuration de La CO – à remplir pour se connecter à Shopify.
+// Réglages de LACO – seul fichier à modifier pour la boutique.
 window.CONFIG = {
-  shopName: "La CO",
-  shopifyDomain: "",          // ex : "la-co.myshopify.com"
-  storefrontToken: "",        // jeton Storefront API (public), PAS le jeton Admin
-  apiVersion: "2025-01",
+  shopName: "LACO",
+  whatsapp: "33600000000",     // numéro WhatsApp de la boutique, format international sans le +
   contact: "Contactez-nous en boutique"
 };
