@@ -72,3 +72,5 @@ $('contact').textContent = C.contact;
 $('year').textContent = new Date().getFullYear();
 load().then(p => { PRODUCTS = p; renderFilters(); renderGrid(); renderCart(); })
   .catch(() => { $('grid').innerHTML = '<p class="empty">Impossible de charger le catalogue. Ouvrez le site via un serveur web.</p>'; });
+
+if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }

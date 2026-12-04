@@ -1,5 +1,3 @@
 { "products": [
-  { "id": "p1", "name": "Produit exemple 1", "category": "Exemples", "price": 19.9, "image": "", "desc": "À remplacer par vos produits." },
-  { "id": "p2", "name": "Produit exemple 2", "category": "Exemples", "price": 29.0, "image": "", "desc": "À remplacer par vos produits." },
-  { "id": "p3", "name": "Produit exemple 3", "category": "Exemples", "price": 39.5, "image": "", "desc": "À remplacer par vos produits." }
+  { "id": "visiere-50", "name": "Visière Protège-Cils LASHÉO – Boîte de 50", "category": "Protège-cils", "price": 24.9, "image": "", "desc": "Boîte de 50 visières protège-cils." }
 ] }

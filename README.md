@@ -9,3 +9,6 @@ Indépendant de Shopify.
 ## Personnaliser
 - `config.js` : nom, numéro WhatsApp, contact.
 - `products.json` : vos produits (nom, catégorie, prix, image, description).
+
+## Sur téléphone
+Une fois le site hébergé en https : Android (Chrome) → menu → « Installer l'application » ; iPhone (Safari) → Partager → « Sur l'écran d'accueil ».
