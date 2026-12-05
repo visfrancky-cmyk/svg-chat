@@ -1,50 +1,120 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-base="">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LASHÉO – Boutique</title>
-<meta name="description" content="LASHÉO : découvrez nos produits et commandez en ligne.">
+<title>LASHÉO – Visières protège-cils pour poses de cils</title>
+<meta name="description" content="Boutique LASHÉO : visières protège-cils pour poses de cils. Commande simple par WhatsApp, livraison et conditions de vente détaillées.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:site_name" content="LASHÉO">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LASHÉO – Visières protège-cils pour poses de cils">
+<meta property="og:description" content="Boutique LASHÉO : visières protège-cils pour poses de cils. Commande simple par WhatsApp, livraison et conditions de vente détaillées.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LASHÉO – Visières protège-cils pour poses de cils">
+<meta name="twitter:description" content="Boutique LASHÉO : visières protège-cils pour poses de cils. Commande simple par WhatsApp, livraison et conditions de vente détaillées.">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="theme-color" content="#c2185b">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LASHÉO">
+<link rel="preload" href="products.json" as="fetch" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"LASHÉO"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LASHÉO","inLanguage":"fr-FR"}</script>
 </head>
 <body>
+
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
-  <a class="logo" href="#">LASHÉO<span>✦</span></a>
-  <input id="search" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher">
-  <button id="cartBtn" class="cart-btn" aria-label="Panier">🛍 <b id="cartCount">0</b></button>
+  <a class="logo" href="index.html" aria-label="LASHÉO – accueil">LASHÉO<svg class="spark" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="currentColor"/></svg></a>
+  <div class="search" role="search"><label class="sr" for="search">Rechercher un produit</label><input id="search" type="search" placeholder="Rechercher un produit…" autocomplete="off"></div>
+  <button id="cartBtn" class="cart-btn" type="button" aria-haspopup="dialog"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="sr">Panier :</span> <b id="cartCount">0</b><span class="sr"> article(s)</span></button>
 </header>
 
-<section class="hero">
-  <h1>Bienvenue chez LASHÉO</h1>
-  <p>Découvrez nos produits et commandez en quelques clics.</p>
-  <a href="#catalogue" class="btn">Voir le catalogue</a>
-</section>
+<main id="contenu">
+  <section class="hero">
+    <div class="wrap">
+      <h1>LASHÉO : visières protège-cils pour poses de cils</h1>
+      <p class="lead">Choisissez vos produits, envoyez votre commande par WhatsApp : la boutique vous la confirme.</p>
+      <a href="#catalogue" class="btn">Voir le catalogue</a>
+    </div>
+  </section>
 
-<main id="catalogue">
-  <nav id="filters" class="filters"></nav>
-  <div id="grid" class="grid"></div>
-  <p id="empty" class="empty" hidden>Aucun produit trouvé.</p>
+  <section class="wrap" id="catalogue" aria-labelledby="h-catalogue">
+    <h2 id="h-catalogue">Nos produits</h2>
+    
+    <div id="grid" class="grid">
+    <article class="card" data-cat="Protège-cils" data-search="visiere protege-cils lasheo – boite de 50 boite de 50 visieres protege-cils. protege-cils">
+      <a class="pic" href="produits/visiere-50.html" tabindex="-1" aria-hidden="true"><svg class="ph" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></a>
+      <span class="cat">Protège-cils</span>
+      <h3><a href="produits/visiere-50.html">Visière Protège-Cils LASHÉO – Boîte de 50</a></h3>
+      <p class="desc">Boîte de 50 visières protège-cils.</p>
+      <span class="price">24,90 €</span>
+      <button class="btn" type="button" data-add="visiere-50" aria-label="Ajouter Visière Protège-Cils LASHÉO – Boîte de 50 au panier">Ajouter au panier</button>
+    </article></div>
+    <div id="empty" class="empty" hidden><p>Aucun produit ne correspond à votre recherche.</p><button id="reset" class="btn" type="button">Voir tous les produits</button></div>
+    <p id="loadError" class="error" role="alert" hidden>Le catalogue n’a pas pu être chargé. Vérifiez votre connexion puis <button id="retry" class="link" type="button">réessayez</button>.</p>
+  </section>
+
+  <section class="wrap steps" aria-labelledby="h-steps">
+    <h2 id="h-steps">Comment commander</h2>
+    <ol>
+      <li><strong>Choisissez</strong> vos produits et ajoutez-les au panier.</li>
+      <li><strong>Envoyez</strong> votre commande par WhatsApp en un clic, avec votre adresse de livraison.</li>
+      <li><strong>Recevez la confirmation</strong> de la boutique, avec le détail du paiement et de la livraison.</li>
+    </ol>
+  </section>
+
+  <section class="wrap info" aria-labelledby="h-info">
+    <h2 id="h-info">Livraison, retours et contact</h2>
+    <p>Délais, frais de livraison et conditions de retour sont détaillés sur la page <a href="livraison-retours.html">Livraison et retours</a>. Vos droits (14 jours pour changer d’avis, garanties légales) figurent dans les <a href="cgv.html">conditions générales de vente</a>.</p>
+    
+    <p><a class="btn" href="contact.html">Nous contacter</a></p>
+  </section>
 </main>
 
-<aside id="cart" class="cart" aria-hidden="true">
-  <div class="cart-head"><h2>Votre panier</h2><button id="closeCart" aria-label="Fermer">✕</button></div>
-  <div id="cartItems"></div>
-  <div class="cart-foot">
-    <div class="total">Total : <b id="cartTotal">0 €</b></div>
-    <input id="custName" placeholder="Votre nom">
-    <a id="order" class="btn full" target="_blank" rel="noopener" style="text-align:center">Envoyer ma commande (WhatsApp)</a>
-    <button id="clear" class="link">Vider le panier</button>
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>
+      <p class="foot-brand">LASHÉO</p>
+      <p>Visières protège-cils pour poses de cils</p>
+      
+      
+    </div>
+    <nav aria-label="Informations">
+      <ul class="foot-links"><li><a href="livraison-retours.html">Livraison et retours</a></li><li><a href="contact.html">Contact</a></li><li><a href="cgv.html">Conditions générales de vente</a></li><li><a href="confidentialite.html">Confidentialité</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
+    </nav>
+    
   </div>
-</aside>
-<div id="overlay" class="overlay" hidden></div>
+  <p class="copy">© 2026 LASHÉO. Tous droits réservés.</p>
+</footer>
 
-<footer>© <span id="year"></span> LASHÉO · <span id="contact"></span></footer>
+<dialog id="cart" class="cart" aria-labelledby="cartTitle">
+  <div class="cart-head"><h2 id="cartTitle">Votre panier</h2><button id="closeCart" class="icon-btn" type="button" aria-label="Fermer le panier"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-foot">
+    <p class="total">Total des articles : <b id="cartTotal">0,00&nbsp;€</b></p>
+    <p class="hint">Frais de livraison non inclus. <a href="livraison-retours.html">Livraison et retours</a></p>
+    <div class="field"><label for="custName">Votre nom</label><input id="custName" autocomplete="name" maxlength="60"></div>
+    <div class="field"><label for="custAddress">Adresse de livraison</label><textarea id="custAddress" rows="3" autocomplete="street-address" maxlength="240"></textarea></div>
+    <div class="field"><label for="custNote">Remarque (facultatif)</label><input id="custNote" maxlength="240"></div>
+    <label class="check"><input type="checkbox" id="consent"><span>J’ai lu et j’accepte les <a href="cgv.html" target="_blank" rel="noopener">conditions générales de vente</a> et la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>. Mes informations seront envoyées à la boutique via WhatsApp.</span></label>
+    <p id="orderError" class="error" role="alert" hidden></p>
+    <button id="order" class="btn full" type="button">Envoyer ma commande par WhatsApp</button>
+    <p class="hint">Votre demande n’est définitive qu’après confirmation de la boutique.</p>
+    <button id="clear" class="link" type="button">Vider le panier</button>
+  </div>
+</dialog>
+<div id="status" class="sr" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">Le panier nécessite JavaScript. Vous pouvez aussi commander directement par <a href="https://wa.me/33600000000">WhatsApp</a>.</p></noscript>
 <script src="config.js"></script>
+<script src="cart-core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
