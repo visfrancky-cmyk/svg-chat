@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=720,height=1280">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:720px;height:1280px;overflow:hidden;background:#0f1115;color:#f2f4f8;font-family:Inter,system-ui,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 20% 0%,#2a2060 0%,transparent 60%),radial-gradient(800px 700px at 100% 100%,#0c3b38 0%,transparent 60%),#0f1115}
+#brand{position:absolute;top:70px;left:56px;font-weight:800;letter-spacing:.5px;color:#a4abb8;font-size:28px}
+#stage{position:absolute;left:56px;right:120px;top:150px;bottom:290px;display:flex;flex-direction:column;justify-content:center}
+.scene{display:flex;flex-direction:column;gap:26px}
+.big{font-size:60px;line-height:1.12;font-weight:800;letter-spacing:-1px}
+.mid{font-size:44px;line-height:1.2;font-weight:700}
+.tag{font-size:26px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#2dd4bf}
+.box{background:#171a21;border:2px solid #2c3347;border-radius:26px;padding:34px;font-size:36px;line-height:1.35;font-weight:500}
+.box .cur{display:inline-block;width:3px;height:1em;background:#7c5cff;vertical-align:-6px;animation:bl .7s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.item{background:#171a21;border:2px solid #2c3347;border-radius:22px;padding:22px 28px;font-size:34px;line-height:1.25;font-weight:600;display:flex;gap:18px;align-items:flex-start}
+.item b{color:#7c5cff;font-weight:800}
+.item small{display:block;color:#a4abb8;font-size:25px;font-weight:500;margin-top:4px}
+.bubble{background:#7c5cff;border-radius:30px 30px 30px 8px;padding:30px 34px;font-size:36px;line-height:1.35;font-weight:500}
+.ink{color:#2dd4bf}.acc{color:#7c5cff}.mute{color:#a4abb8;font-size:28px;font-weight:500}
+.arrow{font-size:40px;color:#2dd4bf;text-align:center;font-weight:800}
+.in{opacity:0;transform:translateY(30px);animation:in .5s ease forwards}
+@keyframes in{to{opacity:1;transform:none}}
+.cta{align-items:center;text-align:center;gap:30px}
+.btn{background:#7c5cff;color:#fff;font-size:46px;font-weight:800;padding:30px 44px;border-radius:26px}
+.fade{animation:out .35s ease forwards}@keyframes out{to{opacity:0}}
+#bar{position:absolute;left:0;top:0;height:8px;background:#2dd4bf;width:0}
+</style></head><body>
+<div id="bg"></div><div id="bar"></div><div id="brand">KITPRO</div><div id="stage"></div>
+<script>
+const V={
+C1:[
+ {d:4,h:`<div class="scene"><div class="big in">Coach, combien d'heures tu passes sur ton contenu <span class="ink">chaque semaine</span> ?</div></div>`},
+ {d:9,h:`<div class="scene"><div class="tag in">Le prompt</div><div class="box in" style="animation-delay:.2s" data-type="Tu es community manager pour un coach sportif. Propose 14 idées de posts pour Instagram, avec titre, format et première phrase."></div></div>`},
+ {d:9,h:`<div class="scene"><div class="tag in">Résultat (exemple)</div>
+  <div class="item in" style="animation-delay:.3s"><b>1</b><div>3 erreurs sur les squats<small>Vidéo</small></div></div>
+  <div class="item in" style="animation-delay:1.3s"><b>2</b><div>Un mythe à corriger<small>Carrousel</small></div></div>
+  <div class="item in" style="animation-delay:2.3s"><b>3</b><div>Les coulisses de ma semaine<small>Stories</small></div></div>
+  <div class="item in" style="animation-delay:3.3s"><b>4</b><div>Quel est ton objectif du mois ?<small>Question à l'audience</small></div></div>
+  <div class="mute in" style="animation-delay:4.5s">…et 10 autres idées</div></div>`},
+ {d:4,h:`<div class="scene"><div class="big in">Tu gardes les <span class="ink">3 meilleures</span>.</div><div class="mid in" style="animation-delay:1s">Tu les adaptes <span class="acc">à ta façon</span>.</div></div>`},
+ 'CTA'],
+C2:[
+ {d:4,h:`<div class="scene"><div class="big in">Un prospect t'écrit :</div><div class="bubble in" style="animation-delay:.8s;background:#232838">« C'est combien ? »</div></div>`},
+ {d:4,h:`<div class="scene"><div class="big in">Ne réponds pas juste <span class="acc">« 70 € »</span>.</div></div>`},
+ {d:8,h:`<div class="scene"><div class="tag in">Le prompt</div><div class="box in" style="animation-delay:.2s" data-type="Un prospect m'écrit : « c'est combien ? ». Rédige une réponse chaleureuse : pose 2 questions sur son objectif et son niveau, et propose une séance d'essai."></div></div>`},
+ {d:9,h:`<div class="scene"><div class="tag in">Résultat (exemple)</div><div class="bubble in" style="animation-delay:.3s">Bonjour Marie, merci pour ton message ! Quel est ton objectif en ce moment ? Et ton niveau actuel ? Je te propose une séance d'essai jeudi à 18 h.</div></div>`},
+ 'CTA'],
+C3:[
+ {d:4,h:`<div class="scene"><div class="big in">En juillet, une partie de tes clients <span class="acc">disparaît</span>.</div></div>`},
+ {d:11,h:`<div class="scene"><div class="tag in">3 idées pour garder ton activité</div>
+  <div class="item in" style="animation-delay:.4s"><b>1</b><div>Un programme à faire en autonomie</div></div>
+  <div class="item in" style="animation-delay:2.2s"><b>2</b><div>Des séances en visio</div></div>
+  <div class="item in" style="animation-delay:4s"><b>3</b><div>Des petits groupes en extérieur</div></div></div>`},
+ {d:7,h:`<div class="scene"><div class="tag in">Le prompt</div><div class="box in" style="animation-delay:.2s" data-type="Imagine 3 offres pour garder mes clients pendant l'été, avec le public, le format, un prix à tester et un message d'annonce."></div></div>`},
+ 'CTA'],
+C4:[
+ {d:4,h:`<div class="scene"><div class="big in">Tu filmes <span class="ink">1 vidéo</span>.</div><div class="big in" style="animation-delay:1.2s">Tu en tires <span class="acc">4 contenus</span>.</div></div>`},
+ {d:9,h:`<div class="scene">
+  <div class="item in" style="animation-delay:.3s"><b>▶</b><div>Ta vidéo</div></div><div class="arrow in" style="animation-delay:1s">↓</div>
+  <div class="item in" style="animation-delay:1.5s"><b>1</b><div>Un post Instagram</div></div>
+  <div class="item in" style="animation-delay:2.8s"><b>2</b><div>3 idées de stories</div></div>
+  <div class="item in" style="animation-delay:4.1s"><b>3</b><div>Un paragraphe de newsletter</div></div></div>`},
+ {d:8,h:`<div class="scene"><div class="tag in">Le prompt</div><div class="box in" style="animation-delay:.2s" data-type="Voici le script de ma vidéo : [colle-le ici]. Transforme-le en post Instagram, en 3 idées de stories et en paragraphe de newsletter. Garde mon ton."></div></div>`},
+ 'CTA'],
+C5:[
+ {d:5,h:`<div class="scene"><div class="big in">Ce que l'IA ne fera <span class="acc">jamais</span> à ta place de coach.</div></div>`},
+ {d:11,h:`<div class="scene">
+  <div class="item in" style="animation-delay:.4s"><b>1</b><div>Juger l'état de ton client</div></div>
+  <div class="item in" style="animation-delay:2.4s"><b>2</b><div>Adapter à ses blessures</div></div>
+  <div class="item in" style="animation-delay:4.4s"><b>3</b><div>Créer la relation</div></div></div>`},
+ {d:6,h:`<div class="scene"><div class="big in">Elle prépare des <span class="ink">brouillons</span>.</div><div class="mid in" style="animation-delay:1.2s">Tu gardes <span class="acc">la décision</span>.</div></div>`},
+ 'CTA']
+};
+const CTA={d:6,h:`<div class="scene cta"><div class="big in">15 prompts <span class="ink">gratuits</span></div><div class="mid in" style="animation-delay:.5s">pour gagner du temps</div><div class="btn in" style="animation-delay:1.2s">Lien en bio</div><div class="mute in" style="animation-delay:1.8s">Kitpro</div></div>`};
+const id=new URLSearchParams(location.search).get('v');
+const scenes=V[id].map(s=>s==='CTA'?CTA:s);
+const total=scenes.reduce((a,s)=>a+s.d,0);
+const stage=document.getElementById('stage'),bar=document.getElementById('bar');
+let t0=performance.now();
+(function tick(){const e=(performance.now()-t0)/1000;bar.style.width=Math.min(100,e/total*100)+'%';if(e<total)requestAnimationFrame(tick)})();
+let i=0;
+function play(){
+  if(i>=scenes.length){window.__done=true;return}
+  const s=scenes[i++];stage.innerHTML=s.h;
+  stage.querySelectorAll('[data-type]').forEach(el=>{
+    const txt=el.dataset.type,dur=Math.max(1,s.d-2.2)*1000,start=performance.now()+400;
+    (function step(){const p=Math.min(1,Math.max(0,(performance.now()-start)/dur));
+      el.innerHTML=txt.slice(0,Math.round(txt.length*p))+'<span class="cur"></span>';
+      if(p<1)requestAnimationFrame(step)})();
+  });
+  setTimeout(()=>{if(i<scenes.length){stage.classList.add('fade');setTimeout(()=>{stage.classList.remove('fade');play()},350)}else play()},s.d*1000);
+}
+document.fonts.ready.then(()=>{t0=performance.now();window.__total=total;play()});
+</script></body></html>
