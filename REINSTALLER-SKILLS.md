@@ -29,3 +29,21 @@ cp -r lemo-opuscar/plugin/skills/lemo-opuscar ~/.claude/skills/
 cp -r earshot/skills/earshot earshot/skills/real-sound ~/.claude/skills/
 ```
 Relance Claude Code après la copie.
+
+## Outils de la 2e vidéo (commentaire de l'auteur) — à installer sur le PC allumé
+Liens :
+- HyperFrames : https://github.com/heygen-com/hyperframes
+- Three.js : https://github.com/mrdoob/three.js
+- Excalidraw : https://github.com/excalidraw/excalidraw
+- rembg (détourage d'image) : https://github.com/danielgatis/rembg
+- Remotion (licence payante selon l'usage) : https://www.remotion.dev/docs/license/pricing
+- MCP for Blender : https://github.com/ahujasid/mcp-for-blender
+
+Commandes usuelles (à vérifier dans chaque README le jour de l'installation, je ne les ai pas testées) :
+```bash
+npm install three
+npm install @excalidraw/excalidraw
+pip install "rembg[cpu,cli]"
+npm install remotion @remotion/cli
+```
+HyperFrames et MCP for Blender : suivre le README (Blender doit être installé pour le MCP).
