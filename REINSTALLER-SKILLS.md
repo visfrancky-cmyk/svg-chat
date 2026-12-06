@@ -19,10 +19,13 @@ cp -r security-audit-skill/skills/security-audit ~/.claude/skills/
 for d in mattpocock-skills/skills/{productivity,engineering,misc}/*; do cp -r "$d" ~/.claude/skills/; done
 
 # Vidéo 2 : les 3 premiers skills
-git clone --depth 1 https://github.com/melvynx/video-agent-skills
+git clone --depth 1 https://github.com/Melvynx/video-agent-skills
 git clone --depth 1 https://github.com/lemomo-ai/lemo-opuscar
-git clone --depth 1 https://github.com/leonxlnx/earshot
+git clone --depth 1 https://github.com/Leonxlnx/earshot
 pip install earshot
+
+cp -r video-agent-skills/skills/* ~/.claude/skills/
+cp -r lemo-opuscar/plugin/skills/lemo-opuscar ~/.claude/skills/
+cp -r earshot/skills/earshot earshot/skills/real-sound ~/.claude/skills/
 ```
-Pour les 3 derniers dépôts, copie leurs dossiers qui contiennent un `SKILL.md` dans `~/.claude/skills/`.
 Relance Claude Code après la copie.
