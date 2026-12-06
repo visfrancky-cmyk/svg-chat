@@ -127,10 +127,17 @@ const total=scenes.reduce((a,s)=>a+s.d,0);
 const stage=document.getElementById('stage'),bar=document.getElementById('bar');
 let t0=performance.now();
 (function tick(){const e=(performance.now()-t0)/1000;bar.style.width=Math.min(100,e/total*100)+'%';if(e<total)requestAnimationFrame(tick)})();
-let i=0;
+let i=0;window.__events=[];
 function play(){
-  if(i>=scenes.length){window.__done=true;return}
+  if(i>=scenes.length){window.__end=(performance.now()-t0)/1000;window.__done=true;return}
   const s=scenes[i++];stage.innerHTML=s.h;
+  const S=(performance.now()-t0)/1000;
+  stage.querySelectorAll('.in').forEach(el=>{
+    const d=parseFloat(el.style.animationDelay)||0,c=el.className;
+    const k=c.includes('btn')?'success':c.includes('big')?'hit':(c.includes('item')||c.includes('bubble'))?'pop':null;
+    if(k)window.__events.push({k,t:S+d+0.03});
+  });
+  stage.querySelectorAll('[data-type]').forEach(()=>window.__events.push({k:'type',t:S+0.4,dur:Math.max(1,s.d-2.2)}));
   stage.querySelectorAll('[data-type]').forEach(el=>{
     const txt=el.dataset.type,dur=Math.max(1,s.d-2.2)*1000,start=performance.now()+400;
     (function step(){const p=Math.min(1,Math.max(0,(performance.now()-start)/dur));
